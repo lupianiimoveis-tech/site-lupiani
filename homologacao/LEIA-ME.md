@@ -11,4 +11,4 @@ Branch de desenvolvimento do redesign. **Não afeta o site em produção**: o Gi
 - `ferramentas/gerar_catalogo.py` · gera o catálogo e confere a integridade (132 registros, sem ids ou URLs repetidos).
 - `capturas/` · telas em desktop (1366 px) e celular (390 px) de cada proposta.
 
-Versão em produção preservada na tag `site-v1-producao`.
+Versão em produção preservada: commit `e6fe626` da branch `main` (será marcada com a tag `site-v1-producao` antes da publicação).
