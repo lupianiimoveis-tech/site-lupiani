@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-p="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lupiani Imóveis · Propostas do novo site</title>
+<meta name="claude:search" content="Protótipo navegável do novo site da Lupiani Imóveis com três propostas de identidade visual (Premium, Clean e Tecnologia Premium) para comparar em desktop e celular. Inclui página inicial, busca com filtros, cards, página de imóvel, simulador conversacional e Design System, em preto, grafite, off-white e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600;700&family=Instrument+Serif&family=Inter+Tight:wght@400;500;600;700&family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens por proposta: d-* = ambiente escuro, l-* = ambiente claro */
+:root{color-scheme:light;--gold:#c6a15b;--wa:#1faa59;--r:14px;--rs:10px;--fd:"Sora",system-ui,sans-serif;--fb:"Inter",system-ui,sans-serif;--fw:600;--ls:-.02em;
+--d-bg:#0e0f11;--d-sf:#17181b;--d-ink:#f2efe8;--d-mu:#a7a39b;--d-ln:#2b2c30;--d-ac:#c9a45c;
+--l-bg:#f5f4f0;--l-sf:#ffffff;--l-ink:#151515;--l-mu:#65625b;--l-ln:#e4e0d6;--l-ac:#9a7631}
+[data-p=a]{--fd:"Cormorant Garamond",Georgia,serif;--fb:"Manrope",system-ui,sans-serif;--fw:600;--ls:0;--r:4px;--rs:3px;
+--d-bg:#0b0b0c;--d-sf:#141416;--d-ink:#f3efe6;--d-mu:#a19c91;--d-ln:#29292c;--d-ac:#c6a15b;--l-bg:#f3f0e9;--l-sf:#fbfaf6;--l-ink:#121212;--l-mu:#5f5b53;--l-ln:#ddd7ca;--l-ac:#8f6d2c}
+[data-p=b]{--fd:"Instrument Serif",Georgia,serif;--fb:"Inter Tight",system-ui,sans-serif;--fw:400;--ls:-.01em;--r:18px;--rs:12px;
+--d-bg:#1b1b1b;--d-sf:#242424;--d-ink:#f6f4ef;--d-mu:#b3afa7;--d-ln:#353535;--d-ac:#d2b06a;--l-bg:#ffffff;--l-sf:#f7f5f0;--l-ink:#161616;--l-mu:#6a665f;--l-ln:#ebe7de;--l-ac:#9a7631}
+[data-tone=d]{--bg:var(--d-bg);--sf:var(--d-sf);--ink:var(--d-ink);--mu:var(--d-mu);--ln:var(--d-ln);--ac:var(--d-ac);color-scheme:dark}
+[data-tone=l]{--bg:var(--l-bg);--sf:var(--l-sf);--ink:var(--l-ink);--mu:var(--l-mu);--ln:var(--l-ln);--ac:var(--l-ac);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;font:16px/1.55 var(--fb);background:#0e0f11;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--fd);font-weight:var(--fw);letter-spacing:var(--ls);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}button,input,select{font:inherit;color:inherit}
+.band{background:var(--bg);color:var(--ink)}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.sec{padding:clamp(56px,8vw,104px) 0}
+.kick{font-size:.85rem;color:var(--ac);font-weight:600;margin-bottom:10px;display:block}
+.h2{font-size:clamp(1.9rem,4.2vw,3rem)}
+.lead{color:var(--mu);max-width:58ch;margin-top:12px;font-size:1.05rem}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:var(--rs);border:1px solid transparent;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .15s,background .2s,border-color .2s;white-space:nowrap}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ac);color:#111;border-color:var(--ac)}
+[data-tone=l] .btn.pri{background:#141414;color:#fff;border-color:#141414}
+[data-p=a] [data-tone=l] .btn.pri{background:var(--l-ac);border-color:var(--l-ac)}
+.btn.sec2{background:transparent;border-color:var(--ln);color:var(--ink)}
+.btn.sec2:hover{border-color:var(--ac)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.92rem}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--ln);background:transparent;cursor:pointer;font-size:.92rem;font-weight:500;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.badge{display:inline-flex;align-items:center;font-size:.74rem;font-weight:600;padding:4px 10px;border-radius:999px;background:rgb(0 0 0/.62);color:#fff;backdrop-filter:blur(6px)}
+.badge.lanc{background:var(--d-ac);color:#111}.badge.obra{background:#e9e4d8;color:#2a2a2a}.badge.pronto{background:#fff;color:#111}
+input,select{min-height:48px;border:1px solid var(--ln);border-radius:var(--rs);background:var(--sf);padding:0 14px;width:100%;font-size:16px}
+label.f{display:grid;gap:6px;font-size:.9rem;color:var(--mu);font-weight:500}
+.lupi{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--ac)}
+.lupif{width:100%;max-width:300px;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:var(--r);box-shadow:0 0 0 1px var(--ln)}
+.lupi-slot{flex:none;width:64px;height:64px;border-radius:50%;border:1.5px dashed var(--ac);display:grid;place-items:center;text-align:center;font-size:.62rem;line-height:1.15;color:var(--ac);font-weight:600;padding:6px}
+.lupi-slot.lg{width:132px;height:132px;font-size:.78rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ===== Barra do protótipo (não faz parte do site) ===== -->
+<style>
+.pbar{position:sticky;top:0;z-index:80;background:#050505;color:#eee;border-bottom:1px solid #222;font:14px/1.3 Inter,system-ui,sans-serif}
+.pbar .w{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding-block:8px}
+.pbar b{font-weight:600;color:#c9a45c}
+.seg{display:inline-flex;border:1px solid #333;border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;color:#ccc;border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px;min-height:34px}
+.seg button.on{background:#c9a45c;color:#111;font-weight:600}
+.pbar .lbl{color:#888;font-size:12px}
+.evlog{position:fixed;right:12px;bottom:12px;z-index:90;width:min(360px,calc(100% - 24px));max-height:46vh;overflow:auto;background:#050505;color:#ddd;border:1px solid #333;border-radius:12px;font:12px/1.4 ui-monospace,Menlo,monospace;padding:10px 12px;display:none}
+.evlog.on{display:block}.evlog div{border-top:1px solid #1e1e1e;padding:5px 0}.evlog i{color:#c9a45c;font-style:normal}
+body.embed .pbar,body.embed .evlog{display:none!important}
+</style>
+<div class="pbar" id="pbar"><div class="w">
+ <span><b>Protótipo</b> · homologação</span>
+ <span class="lbl">Proposta</span><div class="seg" id="sP"><button data-v="a">A · Premium</button><button data-v="b">B · Clean</button><button data-v="c" class="on">C · Tecnologia</button></div>
+ <span class="lbl">Tela</span><div class="seg" id="sD"><button data-v="desk" class="on">Desktop</button><button data-v="mob">Celular</button></div>
+ <span class="lbl">Chamada</span><div class="seg" id="sH"><button data-v="0" class="on">1</button><button data-v="1">2</button><button data-v="2">3</button></div>
+ <div class="seg"><button id="evb">Eventos de rastreamento</button></div>
+</div></div>
+<div class="evlog" id="evlog"><b style="color:#fff">dataLayer · eventos simulados</b><div>Nada é enviado. Mostra o que GA4 / Meta receberiam.</div></div>
+
+<!-- ===== Moldura de celular ===== -->
+<style>
+.mobwrap{display:none;background:#e9e6df;padding:28px 16px 60px;min-height:100vh}
+.mobwrap.on{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.phone{width:390px;max-width:100%;height:812px;border-radius:44px;background:#000;padding:12px;box-shadow:0 30px 80px rgb(0 0 0/.25)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:34px;background:#fff}
+.mobnote{max-width:340px;color:#2a2a2a;font:15px/1.55 Inter,system-ui,sans-serif}
+.mobnote h3{font:600 1.3rem/1.2 Inter,system-ui,sans-serif;margin-bottom:10px}.mobnote li{margin:6px 0}
+</style>
+<div class="mobwrap" id="mobwrap"><div class="phone"><iframe id="mobf" title="Prévia no celular" name="lupi-mobile"></iframe></div>
+ <div class="mobnote"><h3>Prévia no celular (390 px)</h3><p>É o mesmo site, carregado em largura de iPhone. Navegue normalmente dentro da tela.</p><ul><li>Menu recolhido e botões com 44 px ou mais</li><li>Busca e filtros em painel inferior</li><li>Barra fixa com WhatsApp e atendimento na página do imóvel</li><li>Galeria deslizante com o dedo</li><li>Simulador uma pergunta por vez</li></ul></div></div>
+
+<div id="app">
+
+<!-- ===== Cabeçalho ===== -->
+<style>
+.hd{position:sticky;top:51px;z-index:60;border-bottom:1px solid var(--ln);backdrop-filter:blur(12px)}
+body.embed .hd{top:0}
+.hd .w{display:flex;align-items:center;gap:22px;height:76px}
+.hd .logo{display:flex;align-items:center;height:56px}.hd .logo img{height:56px;width:auto}
+.hd nav{display:flex;gap:4px;margin-left:auto}
+.hd nav a{text-decoration:none;font-size:.95rem;padding:10px 12px;border-radius:8px;color:var(--mu)}.hd nav a:hover,.hd nav a.on{color:var(--ink)}
+.hd .ib{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.hd .ib em{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:var(--ac);color:#111;font:600 11px/18px var(--fb);font-style:normal;text-align:center;padding:0 4px}
+.hd .ib em:empty{display:none}
+.hd .menu{display:none}
+.drawer{display:none;position:fixed;inset:0;z-index:70;background:var(--bg);color:var(--ink);padding:20px}
+.drawer.on{display:block}.drawer a{display:block;font:var(--fw) 1.7rem/1.2 var(--fd);padding:14px 0;border-bottom:1px solid var(--ln);text-decoration:none}
+@media(max-width:980px){.hd nav,.hd .cta{display:none}.hd .menu{display:grid}.hd .logo{margin-right:auto}}
+@media(max-width:600px){.hd .w{height:64px;gap:10px}.hd .logo img{height:46px}}
+</style>
+<header class="hd band" data-s="header"><div class="w">
+ <a class="logo" href="#inicio" aria-label="Lupiani Imóveis, início"><img id="logoH" src="logo/logo-dourado.webp" alt="Lupiani Imóveis"></a>
+ <nav aria-label="Principal"><a href="#busca" data-cat="lanc">Lançamentos</a><a href="#busca" data-cat="pronto">Prontos</a><a href="#regioes">Regiões</a><a href="#simulador">Simulador</a><a href="#conteudo">Conteúdo</a><a href="#atendimento">Contato</a></nav>
+ <button class="ib" id="favBtn" aria-label="Favoritos"><svg class="ico"><use href="#i-heart"/></svg><em id="favN"></em></button>
+ <a class="btn pri sm cta" href="#atendimento">Falar com um consultor</a>
+ <button class="ib menu" id="menuBtn" aria-label="Abrir menu"><svg class="ico"><use href="#i-menu"/></svg></button>
+</div></header>
+<div class="drawer" id="drawer"><button class="btn sec2 sm" id="drawerX" style="float:right">Fechar</button><div style="clear:both;padding-top:14px"><a href="#busca" data-cat="lanc">Lançamentos</a><a href="#busca" data-cat="pronto">Prontos</a><a href="#regioes">Regiões</a><a href="#simulador">Simulador</a><a href="#conteudo">Conteúdo</a><a href="#atendimento">Contato</a></div></div>
+
+<main id="view"></main>
+
+<!-- ===== Rodapé ===== -->
+<style>
+.ft{padding:64px 0 120px}
+.ft .g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.ft img{height:84px;width:auto;margin-bottom:16px}
+.ft h4{margin:0 0 12px;font-size:.95rem;color:var(--ink)}
+.ft a,.ft p{color:var(--mu);text-decoration:none;font-size:.92rem;display:block;margin:6px 0}
+.ft .lg{border-top:1px solid var(--ln);margin-top:40px;padding-top:20px;font-size:.8rem;color:var(--mu);max-width:110ch}
+@media(max-width:820px){.ft .g{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="ft band" data-s="footer"><div class="w"><div class="g">
+ <div><img id="logoF" src="logo/logo-dourado.webp" alt="Lupiani Imóveis"><p>Lançamentos, imóveis em obras e prontos em Barueri, Alphaville e Osasco.</p></div>
+ <div><h4>Imóveis</h4><a href="#busca" data-cat="lanc">Lançamentos</a><a href="#busca" data-cat="obra">Em obras</a><a href="#busca" data-cat="pronto">Prontos</a><a href="#regioes">Regiões</a></div>
+ <div><h4>Ferramentas</h4><a href="#simulador">Simulador</a><a href="#busca">Comparar imóveis</a><a href="#conteudo">Guia do comprador</a></div>
+ <div><h4>Atendimento</h4><p>WhatsApp (11) 94017-2182</p><p>Escritório no Brascan, Alphaville</p><a href="#atendimento">Solicitar atendimento</a></div>
+</div>
+<p class="lg">Lupiani Negócios Imobiliários · CRECI-PJ 46.908-J · Fábio Lupiani · CRECI-SP 232678-F. Imagens de lançamentos meramente ilustrativas, fornecidas pelas incorporadoras. Valores "a partir de" são referência, sujeitos a alteração e à disponibilidade. Pré-lançamentos: a comercialização ocorre somente após o registro da incorporação. Simulações são estimativas e não representam aprovação de crédito.</p>
+</div></footer>
+
+<!-- barra comparar + modal -->
+<style>
+.cbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:65;background:#111;color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 14px 40px rgb(0 0 0/.35);transition:transform .25s;max-width:calc(100% - 24px)}
+.cbar{visibility:hidden}.cbar.on{transform:translate(-50%,0);visibility:visible}
+.modal{position:fixed;inset:0;z-index:75;background:rgb(0 0 0/.55);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.sheet{width:100%;max-width:920px;max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:24px;position:relative}
+@media(min-width:760px){.modal{align-items:center}.sheet{border-radius:20px}}
+.sheet .x{position:absolute;top:14px;right:14px}
+.ctab{width:100%;border-collapse:collapse;font-size:.93rem}.ctab th,.ctab td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--ln);vertical-align:top}.ctab th{color:var(--mu);font-weight:500;width:120px}
+</style>
+<div class="cbar" id="cbar"><span id="cbarT"></span><button class="btn pri sm" id="cbarGo">Comparar</button></div>
+<div class="modal" id="modal"><div class="sheet band" data-tone="l" id="sheet"></div></div>
+
+</div><!-- /app -->
+
+<!-- ===== Biblioteca de ícones (traço único 1,6 px) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
+<symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17v2M19 17v2M4 13l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v4H4z"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.8 4.5 7 4.5c2 0 3.3 1.1 5 3 1.7-1.9 3-3 5-3 3.2 0 5.4 2.8 4.2 6.2C19.5 15.4 12 20 12 20z"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16M3 8h5M16 16h5M3 16h5M16 8h5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V9l5-4v16M9 21V3l6 4v14M15 21V11l5 3v7M2 21h20"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/></symbol>
+<symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-1.8-1.8l.8-1-1-2z"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1z"/><path d="M4 7l12-3v3M16 13h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
+</svg>
+
+<!-- ===== Estilos das telas ===== -->
+<style>
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.hero .ov{position:absolute;inset:0}
+.hero .w{position:relative;z-index:1;padding-top:clamp(64px,9vw,120px);padding-bottom:clamp(40px,5vw,64px)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);max-width:15ch}
+.hero .lead{font-size:clamp(1.05rem,1.6vw,1.2rem)}
+[data-p=a] .hero .ov{background:linear-gradient(180deg,rgb(11 11 12/.15),rgb(11 11 12/.9) 92%)}
+[data-p=a] .hero .w{text-align:center}[data-p=a] .hero h1,[data-p=a] .hero .lead{margin-inline:auto}
+[data-p=a] .hero h1{font-size:clamp(2.8rem,7vw,5.4rem)}
+[data-p=b] .hero .ph{left:auto;width:46%;border-radius:0 0 0 160px}
+[data-p=b] .hero .ov{display:none}
+[data-p=b] .hero .w>*{max-width:52%}
+[data-p=b] .qs form{grid-template-columns:1fr 1fr 1fr auto}[data-p=b] .qs .in{grid-column:1/-1}
+[data-p=b] .hero h1{font-size:clamp(2.8rem,6.4vw,5.2rem)}
+[data-p=c] .hero .ph{left:auto;width:58%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%);mask-image:linear-gradient(90deg,transparent,#000 40%)}
+[data-p=c] .hero .ov{background:radial-gradient(60% 80% at 80% 20%,rgb(201 164 92/.18),transparent 60%)}
+@media(max-width:820px){[data-p=b] .hero .ph,[data-p=c] .hero .ph{position:relative;width:100%;height:260px;border-radius:0;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}[data-p=b] .hero .w>*{max-width:none}[data-p=b] .hero .w,[data-p=c] .hero .w{padding-top:8px}}
+/* busca */
+.qs{margin-top:32px;background:var(--sf);border:1px solid var(--ln);border-radius:calc(var(--r) + 4px);padding:8px;max-width:960px}
+[data-p=a] .hero .qs{margin-inline:auto;text-align:left}
+[data-p=c] .hero .qs{background:rgb(23 24 27/.72);backdrop-filter:blur(16px);border-color:rgb(201 164 92/.3);box-shadow:0 0 0 1px rgb(255 255 255/.04),0 30px 80px rgb(0 0 0/.4)}
+.qs .tabs{display:flex;gap:4px;padding:4px 4px 10px;flex-wrap:wrap}
+.qs .tabs button{border:0;background:none;padding:8px 14px;border-radius:999px;cursor:pointer;color:var(--mu);font-weight:500;min-height:40px}
+.qs .tabs button.on{background:var(--ink);color:var(--bg)}
+.qs form{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr auto;gap:6px}
+.qs .in{position:relative}.qs .in svg{position:absolute;left:14px;top:14px;color:var(--mu)}.qs .in input{padding-left:44px}
+@media(max-width:820px){.qs form{grid-template-columns:1fr 1fr}.qs .in,.qs .go{grid-column:1/-1}}
+.journey{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+[data-p=a] .journey{justify-content:center}
+.journey .chip{background:rgb(255 255 255/.04)}
+.hstat{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:26px;color:var(--mu);font-size:.92rem}
+[data-p=a] .hstat{justify-content:center}
+.hstat b{color:var(--ink);font-family:var(--fd);font-size:1.5rem;font-weight:var(--fw);margin-right:6px}
+/* seção com cabeçalho */
+.shd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.shd a.more{display:inline-flex;gap:6px;align-items:center;color:var(--ink);text-decoration:none;font-weight:600}
+/* cards */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start}
+@media(min-width:1100px){.rail.r3{grid-auto-columns:calc((100% - 40px)/3)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--sf);border-radius:var(--r);overflow:hidden;border:1px solid var(--ln);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgb(0 0 0/.14)}
+[data-p=a] .card{border-color:var(--ln)}
+[data-p=b] .card{border:0;background:transparent}
+[data-p=b] .card .cb{padding:16px 2px 4px}
+.card .media{position:relative;aspect-ratio:4/3;background:#222;overflow:hidden}
+[data-p=b] .card .media{border-radius:var(--r)}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .media img{transform:scale(1.04)}
+.card .tl{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.card .acts{position:absolute;right:10px;top:10px;display:flex;gap:6px}
+.card .acts button{width:40px;height:40px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#111;display:grid;place-items:center;cursor:pointer}
+.card .acts button.on{background:#111;color:#e7c983}
+.card .acts button.on .ico{fill:currentColor}
+.card .cb{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .loc{display:flex;gap:6px;align-items:center;font-size:.84rem;color:var(--mu)}.card .loc .ico{width:16px;height:16px}
+.card h3{font-size:1.45rem}
+[data-p=c] .card h3{font-size:1.2rem}
+.card .pr{font-weight:600;font-size:1.05rem;margin-top:4px}.card .pr small{display:block;font-weight:400;color:var(--mu);font-size:.8rem}
+.card .spec{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mu);font-size:.88rem;margin-top:auto;padding-top:12px;border-top:1px solid var(--ln)}
+[data-p=b] .card .spec{border:0;padding-top:4px}
+.card .spec span{display:inline-flex;gap:6px;align-items:center}.card .spec .ico{width:16px;height:16px}
+.card a.cover{position:absolute;inset:0;z-index:0}.card .acts,.card .cmpk{z-index:2}
+.card .cmpk{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--mu);position:relative;margin-top:8px;cursor:pointer;min-height:32px}
+.card .cmpk input{width:18px;height:18px;min-height:0;accent-color:var(--ac)}
+.noph{width:100%;height:100%;display:grid;place-items:center;text-align:center;color:#9a958c;background:linear-gradient(135deg,#1d1e21,#2a2b2f);font-size:.8rem;padding:16px}
+.noph .ico{width:28px;height:28px;margin:0 auto 8px}
+/* regiões */
+.regs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.reg{position:relative;min-height:340px;border-radius:var(--r);overflow:hidden;display:flex;align-items:flex-end;color:#fff;text-decoration:none}
+.reg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.reg:hover img{transform:scale(1.05)}
+.reg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgb(0 0 0/.82))}
+.reg div{position:relative;z-index:1;padding:24px}.reg h3{font-size:2rem}.reg p{opacity:.85;margin-top:4px}
+@media(max-width:820px){.regs{grid-template-columns:1fr}.reg{min-height:220px}}
+/* morar / investir */
+.mi{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.mi a{display:block;padding:clamp(24px,4vw,44px);border-radius:var(--r);border:1px solid var(--ln);background:var(--sf);text-decoration:none}
+.mi a:hover{border-color:var(--ac)}
+.mi .ico{width:34px;height:34px;color:var(--ac);margin-bottom:22px}
+.mi h3{font-size:clamp(1.6rem,3vw,2.2rem)}.mi p{color:var(--mu);margin-top:10px;max-width:42ch}
+.mi ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}.mi li{font-size:.86rem;border:1px solid var(--ln);border-radius:999px;padding:6px 12px}
+@media(max-width:760px){.mi{grid-template-columns:1fr}}
+/* diferenciais */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,40px)}
+.why .ico{width:30px;height:30px;color:var(--ac);margin-bottom:16px}
+.why h3{font-size:1.35rem;margin-bottom:8px}[data-p=c] .why h3{font-size:1.1rem}
+.why p{color:var(--mu);font-size:.95rem}
+@media(max-width:900px){.why{grid-template-columns:1fr 1fr}}@media(max-width:520px){.why{grid-template-columns:1fr}}
+/* prova */
+.proof{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.nums div{background:var(--bg);padding:24px}.nums b{display:block;font:var(--fw) clamp(2rem,4vw,2.8rem)/1 var(--fd);color:var(--ink)}.nums span{color:var(--mu);font-size:.9rem}
+.tslot{border:1.5px dashed var(--ln);border-radius:var(--r);padding:28px;color:var(--mu)}
+.tslot h3{color:var(--ink);font-size:1.3rem;margin-bottom:8px}
+@media(max-width:820px){.proof{grid-template-columns:1fr}}
+/* conteúdo */
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.edu details{border:1px solid var(--ln);border-radius:var(--r);padding:22px;background:var(--sf)}
+.edu summary{cursor:pointer;list-style:none}.edu summary::-webkit-details-marker{display:none}
+.edu .ico{width:26px;height:26px;color:var(--ac);margin-bottom:14px}
+.edu h3{font-size:1.3rem}[data-p=c] .edu h3{font-size:1.1rem}
+.edu summary span{display:block;color:var(--mu);font-size:.88rem;margin-top:10px}
+.edu details p{color:var(--mu);margin-top:14px;font-size:.95rem}
+@media(max-width:860px){.edu{grid-template-columns:1fr}}
+/* atendimento */
+.att{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.lf{display:grid;gap:14px;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.lf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lf .cons{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--mu)}
+.lf .cons input{width:20px;height:20px;min-height:0;margin-top:2px;accent-color:var(--ac);flex:none}
+.lf .ok{border:1px solid var(--ac);border-radius:var(--rs);padding:16px;font-size:.95rem}
+.lf .err{color:#c0392b;font-size:.85rem}
+.att ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.att li{display:flex;gap:12px;color:var(--mu)}.att li .ico{color:var(--ac)}
+@media(max-width:860px){.att{grid-template-columns:1fr}.lf .two{grid-template-columns:1fr}}
+/* busca */
+.fb{display:grid;gap:14px;padding:18px;border:1px solid var(--ln);border-radius:var(--r);background:var(--sf)}
+.fb .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fb .sel{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:8px}
+@media(max-width:900px){.fb .sel{grid-template-columns:1fr 1fr}.fb .sel>:first-child{grid-column:1/-1}}
+.cols{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.cols .chip{flex:none}
+.rbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 16px;color:var(--mu)}
+.rbar select{width:auto}
+.pager{display:flex;justify-content:center;margin-top:32px}
+/* detalhe */
+.crumb{display:flex;gap:8px;flex-wrap:wrap;font-size:.86rem;color:var(--mu);padding:20px 0 14px}.crumb a{text-decoration:none}
+.urlp{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;color:var(--mu);border:1px solid var(--ln);border-radius:999px;padding:4px 12px;margin-left:auto}
+.gal{position:relative}
+.gal .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r);gap:8px}
+.gal .tr::-webkit-scrollbar{display:none}
+.gal .tr>*{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;background:#1a1a1a}
+@media(min-width:900px){.gal .tr>*{flex-basis:calc(66% - 4px)}}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .nb{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgb(255 255 255/.92);color:#111;display:grid;place-items:center;cursor:pointer}
+.gal .nb.p{left:12px}.gal .nb.n{right:12px}
+.dt{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;padding:32px 0 80px}
+.dt .side{position:sticky;top:150px;align-self:start;display:grid;gap:14px}
+.dt h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+.dt .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;margin:26px 0}
+.dt .facts div{background:var(--bg);padding:18px}.dt .facts .ico{color:var(--ac);margin-bottom:8px}.dt .facts b{display:block;font-size:1.05rem}.dt .facts span{font-size:.82rem;color:var(--mu)}
+.dt h2{font-size:1.7rem;margin:40px 0 16px}
+.tbl{width:100%;border-collapse:collapse}.tbl td{padding:14px 0;border-bottom:1px solid var(--ln);vertical-align:top}.tbl td:last-child{color:var(--mu);text-align:right;padding-left:16px}
+.lz{columns:2;column-gap:28px;padding:0;list-style:none;margin:0}.lz li{break-inside:avoid;padding:7px 0;display:flex;gap:10px;align-items:center}.lz .ico{width:16px;height:16px;color:var(--ac)}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}.pls img{background:#fff;border-radius:var(--rs);aspect-ratio:4/3;object-fit:contain;border:1px solid var(--ln)}
+.box{border:1px solid var(--ln);border-radius:var(--r);padding:22px;background:var(--sf)}
+.box .price{font:var(--fw) 2rem/1.1 var(--fd)}
+.stage{display:flex;gap:4px;margin:12px 0 6px}.stage i{flex:1;height:6px;border-radius:3px;background:var(--ln)}.stage i.on{background:var(--ac)}
+.stagel{display:flex;justify-content:space-between;font-size:.76rem;color:var(--mu)}
+.note{font-size:.82rem;color:var(--mu);border-left:2px solid var(--ac);padding-left:12px}
+.mbar{display:none}
+@media(max-width:900px){.dt{grid-template-columns:1fr}.dt .side{position:static}.dt .facts{grid-template-columns:1fr 1fr}.lz{columns:1}
+ .mbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:64;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--ln)}.mbar .btn{flex:1}}
+/* simulador */
+.sim{display:grid;grid-template-columns:320px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.sim .who{display:grid;gap:16px;position:sticky;top:150px}
+.sim .who p{color:var(--mu)}
+.prog{height:4px;background:var(--ln);border-radius:2px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.conv{display:grid;gap:14px}
+.msg{max-width:640px;padding:16px 18px;border-radius:var(--r);background:var(--sf);border:1px solid var(--ln)}
+.msg.me{justify-self:end;background:var(--ink);color:var(--bg);border-color:var(--ink);max-width:420px}
+.qcard{border:1px solid var(--ln);border-radius:var(--r);padding:clamp(20px,3vw,30px);background:var(--sf)}
+.qcard h3{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:6px}.qcard>p{color:var(--mu);margin-bottom:18px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.qg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.qg{grid-template-columns:1fr}}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+.qnav .skip{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;min-height:44px}
+.res{display:grid;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:var(--r);overflow:hidden}
+.kpis div{background:var(--bg);padding:18px}.kpis b{display:block;font:var(--fw) 1.5rem/1.15 var(--fd)}.kpis span{font-size:.82rem;color:var(--mu)}
+@media(max-width:700px){.kpis{grid-template-columns:1fr}}
+.match{display:grid;grid-template-columns:150px 1fr;gap:16px;border:1px solid var(--ln);border-radius:var(--r);overflow:hidden;background:var(--sf);text-decoration:none}
+.match .mm{aspect-ratio:1;background:#222}.match img{width:100%;height:100%;object-fit:cover}
+.match .mb{padding:14px 16px 14px 0}.match h4{margin:0;font:var(--fw) 1.25rem/1.15 var(--fd)}
+.match ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px}.match li{display:flex;gap:8px;font-size:.88rem;color:var(--mu)}.match li .ico{width:16px;height:16px;color:var(--ac);margin-top:3px}
+@media(max-width:560px){.match{grid-template-columns:96px 1fr}}
+@media(max-width:900px){.sim{grid-template-columns:1fr}.sim .who{position:static;grid-template-columns:96px 1fr;align-items:center}.sim .who .lupif{max-width:96px}}
+/* design system */
+.ds h2{font-size:1.8rem;margin:56px 0 18px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw div{border:1px solid var(--ln);border-radius:var(--rs);overflow:hidden;font-size:.82rem}.sw i{display:block;height:84px}.sw span{display:block;padding:10px}
+.ts>div{display:flex;gap:20px;align-items:baseline;border-bottom:1px solid var(--ln);padding:14px 0;flex-wrap:wrap}.ts small{width:150px;color:var(--mu);flex:none}
+.icg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}.icg div{border:1px solid var(--ln);border-radius:var(--rs);padding:16px 8px;text-align:center;font-size:.76rem;color:var(--mu)}.icg .ico{width:26px;height:26px;color:var(--ink);margin:0 auto 8px;display:block}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.logos div{border-radius:var(--rs);padding:28px;display:grid;place-items:center;min-height:200px}.logos img{max-height:140px;width:auto}
+@media(max-width:760px){.logos{grid-template-columns:1fr}}
+.cmp3{width:100%;border-collapse:collapse;font-size:.93rem}.cmp3 th,.cmp3 td{border-bottom:1px solid var(--ln);padding:12px 10px;text-align:left;vertical-align:top}.cmp3 th{color:var(--mu);font-weight:500}
+.scroll{overflow-x:auto}
+</style>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=n=>`<svg class="ico" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const brl=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2})+' mi':'R$ '+Math.round(v/1e3).toLocaleString('pt-BR')+' mil';
+const brlx=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const FONE='5511940172182';
+const wa=t=>`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const EMBED=window.name.startsWith('lupi-mobile');
+if(EMBED)document.body.classList.add('embed');
+
+/* ---------- estado ---------- */
+const S={p:store.get('lp_p','c'),h:+store.get('lp_h',0),fav:store.get('lp_fav',[]),seen:store.get('lp_seen',[]),cmp:[],cat:'',q:'',reg:'',tipo:'',dor:'',max:'',ord:'',col:'',onlyFav:false,n:24,sim:{}};
+let D=[];const byId={};
+
+/* rastreamento: mostra o que iria para o dataLayer (nada é enviado) */
+window.dataLayer=window.dataLayer||[];
+function track(ev,p={}){const o={event:ev,...p};window.dataLayer.push(o);
+ if(EMBED){try{parent.postMessage({lupiTrack:o},'*')}catch(e){}return}
+ logEv(o)}
+function logEv(o){const el=$('#evlog');if(!el)return;const d=document.createElement('div');d.innerHTML=`<i>${esc(o.event)}</i> ${esc(JSON.stringify(Object.fromEntries(Object.entries(o).filter(([k])=>k!=='event'))))}`;el.appendChild(d);el.scrollTop=el.scrollHeight}
+window.addEventListener('message',e=>{const m=e.data||{};if(m.lupiTrack)logEv(m.lupiTrack);if(m.lupiP&&EMBED){S.p=m.lupiP;applyP();route()}if(m.lupiH!=null&&EMBED){S.h=m.lupiH;route()}});
+
+/* tons por proposta (d = escuro, l = claro) */
+const TONE={
+ a:{header:'d',hero:'d',lanc:'d',pront:'l',regs:'d',mi:'l',simt:'d',why:'l',proof:'d',edu:'l',att:'d',footer:'d',busca:'l',det:'l',sim:'d',ds:'l'},
+ b:{header:'l',hero:'l',lanc:'l',pront:'l',regs:'l',mi:'l',simt:'l',why:'l',proof:'l',edu:'l',att:'l',footer:'d',busca:'l',det:'l',sim:'l',ds:'l'},
+ c:{header:'d',hero:'d',lanc:'l',pront:'l',regs:'d',mi:'l',simt:'d',why:'l',proof:'l',edu:'l',att:'d',footer:'d',busca:'l',det:'l',sim:'d',ds:'l'}};
+const HERO={a:'artdesign-D0_torre',b:'alphapark-D3_piscina_borda_infinita',c:'hub-fachada'};
+const HEAD=[['Seu próximo patrimônio começa aqui.','Encontre o imóvel certo para morar, investir e construir o seu futuro.'],
+ ['Imóveis escolhidos com inteligência, do lançamento à chave.','Lançamentos, obras e prontos em Barueri, Alphaville e Osasco, com orientação de quem acompanha cada projeto.'],
+ ['Morar bem hoje. Construir patrimônio sempre.','Curadoria de imóveis na planta e prontos, com simulação inteligente e atendimento consultivo.']];
+function applyP(){document.documentElement.dataset.p=S.p;$$('[data-s]').forEach(el=>el.dataset.tone=TONE[S.p][el.dataset.s]||'l');
+ const dark=TONE[S.p].header==='d';$('#logoH').src=`logo/logo-${dark?'dourado':'preto'}.webp`;$('#logoF').src='logo/logo-dourado.webp';
+ $$('#sP button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.p))}
+
+/* ---------- dados ---------- */
+const img=(k,w=960)=>`img/${k}-${w}.webp`;
+const CATL={lanc:'Lançamento',obra:'Em obras',pronto:'Pronto'};
+const priceTxt=e=>e.preco?(e.cat==='pronto'?brl(e.preco):'a partir de '+brl(e.preco)):'Sob consulta';
+const m2Txt=e=>e.m2&&e.m2[0]?(e.m2[0]===e.m2[1]?`${Math.round(e.m2[0])} m²`:`${Math.round(e.m2[0])} a ${Math.round(e.m2[1])} m²`):'';
+const dTxt=e=>e.dorms&&e.dorms.length?(e.dorms.length>1?`${e.dorms[0]} a ${e.dorms.at(-1)} dorms`:`${e.dorms[0]} dorm${e.dorms[0]>1?'s':''}`):'';
+const vagas=e=>{const f=(e.fatos||[]).find(x=>/vaga/i.test(x[0]));return f?f[1]:''};
+const entrega=e=>{const f=(e.fatos||[]).find(x=>/entrega/i.test(x[0]));return f?f[1]:''};
+const media=(e,w=480)=>e.fotos&&e.fotos.length?`<img src="${img(e.fotos[0],w)}" alt="${esc(e.nome)}" loading="lazy" decoding="async">`:`<div class="noph">${I('image')}<span>${e.nfotos||0} fotos do SIGAVI<br>carregam no site publicado</span></div>`;
+function card(e){const f=S.fav.includes(e.id),c=S.cmp.includes(e.id);
+ return `<article class="card"><div class="media">${media(e)}<div class="tl"><span class="badge ${e.cat}">${CATL[e.cat]}</span>${e.cat!=='pronto'&&!['Em obra','Pronto','Lançamento',CATL[e.cat]].includes(e.status)?`<span class="badge">${esc(e.status)}</span>`:''}</div>
+ <div class="acts"><button data-fav="${e.id}" class="${f?'on':''}" aria-label="Favoritar ${esc(e.nome)}" aria-pressed="${f}">${I('heart')}</button></div></div>
+ <div class="cb"><span class="loc">${I('pin')}${esc(e.cidade)}</span><h3>${esc(e.cat==='pronto'?(e.sub||e.tipo):e.nome)}</h3>${e.cat==='pronto'?`<span class="loc">${esc(e.nome)} · ${esc(e.cod)}</span>`:''}
+ <div class="pr">${priceTxt(e)}${e.cat!=='pronto'&&e.preco?'<small>valor de referência</small>':''}</div>
+ <div class="spec">${m2Txt(e)?`<span>${I('area')}${m2Txt(e)}</span>`:''}${dTxt(e)?`<span>${I('bed')}${dTxt(e)}</span>`:''}${e.cat!=='pronto'&&entrega(e)?`<span>${I('cal')}${esc(entrega(e).replace('prevista ',''))}</span>`:''}</div>
+ <label class="cmpk"><input type="checkbox" data-cmp="${e.id}" ${c?'checked':''}> Comparar</label></div>
+ <a class="cover" href="#imovel-${e.id}" aria-label="Ver ${esc(e.nome)}"></a></article>`}
+
+/* ---------- telas ---------- */
+const V={};
+V.inicio=()=>{const H=HEAD[S.h]||HEAD[0];const L=D.filter(e=>e.cat!=='pronto'),P=D.filter(e=>e.cat==='pronto'&&e.tipo==='Apartamentos').sort((a,b)=>b.preco-a.preco).slice(0,8);
+ const cnt=r=>D.filter(e=>e.regiao===r).length;
+ return `
+<section class="hero band" data-s="hero"><div class="ph" style="background-image:url(${img(HERO[S.p])})"></div><div class="ov"></div><div class="w">
+ <span class="kick">Barueri · Alphaville · Osasco</span><h1>${esc(H[0])}</h1><p class="lead">${esc(H[1])}</p>
+ <div class="qs"><div class="tabs" role="tablist">${[['','Todos'],['lanc','Lançamentos'],['obra','Em obras'],['pronto','Prontos']].map(([v,t])=>`<button type="button" data-qc="${v}" class="${S.cat===v?'on':''}">${t}</button>`).join('')}</div>
+  <form id="qsf"><div class="in">${I('search')}<input id="qsq" type="search" placeholder="Empreendimento, bairro ou código" aria-label="Buscar"></div>
+  <select id="qsr" aria-label="Região"><option value="">Região</option>${['Barueri','Alphaville','Osasco','Santana de Parnaíba'].map(r=>`<option>${r}</option>`).join('')}</select>
+  <select id="qst" aria-label="Tipo"><option value="">Tipo</option>${['Apartamentos','Studios','Casas','Lotes','Terrenos'].map(r=>`<option>${r}</option>`).join('')}</select>
+  <select id="qsv" aria-label="Valor até"><option value="">Valor até</option>${[5e5,7e5,1e6,2e6,5e6].map(v=>`<option value="${v}">até ${brl(v)}</option>`).join('')}</select>
+  <button class="btn pri go">${I('search')}Buscar</button></form></div>
+ <div class="journey">${[['Primeiro imóvel','primeiro'],['Sair do aluguel','aluguel'],['Investir','investir'],['Construir patrimônio','patrimonio'],['Alto padrão','alto'],['Já sei o empreendimento','sei']].map(([t,v])=>`<button class="chip" data-j="${v}">${t}</button>`).join('')}</div>
+ <div class="hstat"><span><b>${D.length}</b>imóveis na carteira</span><span><b>${L.length}</b>lançamentos e obras</span><span><b>${D.length-L.length}</b>prontos para morar</span></div>
+</div></section>
+
+<section class="sec band" data-s="lanc"><div class="w"><div class="shd"><div><span class="kick">Lançamentos em destaque</span><h2 class="h2">Na planta e em obras</h2><p class="lead">Condições de lançamento, entrada diluída durante a obra e a escolha das melhores unidades.</p></div><a class="more" href="#busca" data-cat="lanc">Ver todos ${I('arrow')}</a></div>
+ <div class="rail r3">${L.map(card).join('')}</div></div></section>
+
+<section class="sec band" data-s="pront"><div class="w"><div class="shd"><div><span class="kick">Prontos para morar</span><h2 class="h2">Mude sem esperar a obra</h2><p class="lead">Carteira atualizada do SIGAVI, com valor exato de venda.</p></div><a class="more" href="#busca" data-cat="pronto">Ver ${D.length-L.length} prontos ${I('arrow')}</a></div>
+ <div class="rail">${P.map(card).join('')}</div></div></section>
+
+<section class="sec band" id="regioes" data-s="regs"><div class="w"><div class="shd"><div><span class="kick">Empreendimentos por região</span><h2 class="h2">Onde a Lupiani atua</h2></div></div>
+ <div class="regs">${[['Barueri','joy-D3_piscina','Transporte, serviços e lançamentos com bom custo por metro.'],['Alphaville','nid-D3_piscina_resort','Alto padrão, segurança e o endereço mais desejado da região.'],['Osasco','dom-D7_living_68m2','Prontos para morar perto de São Paulo.']].map(([r,p,t])=>`<a class="reg" href="#busca" data-reg="${r}"><img src="${img(p,960)}" alt="" loading="lazy"><div><h3>${r}</h3><p>${t}</p><p><b>${cnt(r)} imóveis</b></p></div></a>`).join('')}</div></div></section>
+
+<section class="sec band" data-s="mi"><div class="w"><div class="mi">
+ <a href="#busca" data-j="morar">${I('home')}<span class="kick">Oportunidades para morar</span><h3>Espaço para a família, perto do que importa</h3><p>Plantas de 2 e 3 dormitórios, prontos e na planta, filtrados pela rotina que você quer.</p><ul><li>3 dormitórios ou mais</li><li>Prontos para mudar</li><li>Perto do trem</li></ul></a>
+ <a href="#busca" data-j="investir">${I('trend')}<span class="kick">Oportunidades para investir</span><h3>Patrimônio que trabalha por você</h3><p>Compactos com perfil de locação e lançamentos em fase inicial, com o fluxo de pagamento explicado.</p><ul><li>Studios e compactos</li><li>Pré-lançamentos</li><li>Até R$ 500 mil</li></ul></a>
+</div></div></section>
+
+<section class="sec band" data-s="simt"><div class="w"><div class="att">
+ <div><div style="display:flex;gap:18px;align-items:center;margin-bottom:22px"><img class="lupi" src="lupi/lupi-avatar.webp" alt="Lupi, guia imobiliário da Lupiani" width="64" height="64"><span class="kick" style="margin:0">Simulador inteligente · com o Lupi</span></div>
+ <h2 class="h2">Descubra o que cabe no seu momento</h2><p class="lead">O Lupi pergunta uma coisa por vez: objetivo, região, entrada, FGTS, renda e prazo. No fim, mostra os imóveis compatíveis e explica por que cada um foi sugerido.</p>
+ <ul><li>${I('check')}Planta e pronto calculados de formas diferentes</li><li>${I('check')}Sem cadastro para ver o resultado</li><li>${I('check')}Estimativa, não aprovação de crédito</li></ul></div>
+ <div class="qcard"><h3>Para começar: qual é o seu objetivo?</h3><p>Leva cerca de 2 minutos. Pule o que não souber.</p><div class="opts">${['Morar','Investir','Os dois'].map(o=>`<button class="chip" data-simgo="${o}">${o}</button>`).join('')}</div></div>
+</div></div></section>
+
+<section class="sec band" data-s="why"><div class="w"><div class="shd"><div><span class="kick">Por que a Lupiani</span><h2 class="h2">Atendimento consultivo, do primeiro clique à chave</h2></div></div>
+ <div class="why">${[['doc','Tabelas atualizadas','Valores e unidades direto das incorporadoras parceiras.'],['key','Visitas guiadas','Decorados e obras visitados com quem conhece cada projeto.'],['wallet','Fluxo explicado','Ato, mensais, intermediárias, INCC e financiamento antes de assinar.'],['shield','Do início ao fim','Da escolha da unidade à assinatura e ao repasse.']].map(([i,t,p])=>`<div>${I(i)}<h3>${t}</h3><p>${p}</p></div>`).join('')}</div></div></section>
+
+<section class="sec band" data-s="proof"><div class="w"><div class="proof">
+ <div><span class="kick">Conquistas e depoimentos</span><h2 class="h2">Confiança se prova com fatos</h2><div class="nums" style="margin-top:26px"><div><b>2024</b><span>ano de fundação</span></div><div><b>${D.length}</b><span>imóveis na carteira</span></div><div><b>3</b><span>regiões de atuação</span></div><div><b>CRECI</b><span>PJ 46.908-J</span></div></div></div>
+ <div class="tslot"><h3>Espaço para depoimentos reais</h3><p>Entram aqui somente depoimentos de clientes com autorização por escrito, de preferência em vídeo ou com link para a avaliação no Google. Nenhum depoimento será inventado.</p></div>
+</div></div></section>
+
+<section class="sec band" id="conteudo" data-s="edu"><div class="w"><div class="shd"><div><span class="kick">Conteúdo educativo</span><h2 class="h2">Guia do comprador</h2></div></div>
+ <div class="edu">${[['wallet','Posso usar o FGTS na planta?','3 min de leitura','Pode, para imóvel residencial que você vai usar para morar, dentro das regras do SFH e cumprindo os requisitos do FGTS. O mais comum é usar na entrada do financiamento ou para amortizar o saldo.'],['trend','O que é o INCC e por que a parcela muda?','2 min de leitura','É o índice de custo da construção. Durante a obra, o saldo devido à incorporadora é corrigido por ele, conforme o contrato. Por isso vale planejar o fluxo com folga.'],['layers','SFH ou crédito associativo?','3 min de leitura','No SFH você paga a entrada durante a obra e financia o saldo nas chaves. No associativo, o financiamento é contratado com o banco já durante a obra.']].map(([i,t,m,p])=>`<details><summary>${I(i)}<h3>${t}</h3><span>${m}</span></summary><p>${p}</p></details>`).join('')}</div></div></section>
+
+<section class="sec band" id="atendimento" data-s="att"><div class="w">${attBlock('Atendimento personalizado','Conte o que procura e um consultor te chama',{})}</div></section>`};
+
+function attBlock(k,t,o){return `<div class="att"><div><span class="kick">${esc(k)}</span><h2 class="h2">${esc(t)}</h2><p class="lead">Você escolhe como prefere ser atendido. Seus dados são usados só para este atendimento.</p>
+ <ul><li>${I('user')}Um consultor da região, não um robô</li><li>${I('clock')}Retorno no horário que você escolher</li><li>${I('shield')}Sem compartilhamento com terceiros para publicidade</li></ul>
+ <a class="btn wa" style="margin-top:26px" href="${wa('Olá! Vim pelo site da Lupiani e quero atendimento.')}" target="_blank" rel="noopener" data-wa="atendimento">${I('wa')}Prefiro o WhatsApp</a></div>
+ ${leadForm(o)}</div>`}
+function leadForm(o){return `<form class="lf" data-lead="${esc(o.origem||'home')}" novalidate>
+ <label class="f">Nome<input name="nome" autocomplete="name" required></label>
+ <div class="two"><label class="f">WhatsApp<input name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label><label class="f">E-mail (opcional)<input name="email" type="email" autocomplete="email"></label></div>
+ <div class="two"><label class="f">Como prefere o contato<select name="canal"><option>WhatsApp</option><option>Ligação</option><option>E-mail</option></select></label><label class="f">Melhor horário<select name="hora"><option>Manhã</option><option>Tarde</option><option>Noite</option></select></label></div>
+ <label class="f">Interesse<input name="int" value="${esc(o.interesse||'')}" placeholder="Ex.: 2 dorms em Barueri, até R$ 600 mil"></label>
+ <label class="cons"><input type="checkbox" name="ok" required><span>Autorizo a Lupiani Imóveis a usar estes dados para me atender sobre imóveis. Posso pedir a exclusão a qualquer momento.</span></label>
+ <p class="err" hidden></p><button class="btn pri">Solicitar atendimento</button></form>`}
+
+V.busca=()=>{const COLS=[['','Todos'],['trem','Perto do trem'],['ate500','Até R$ 500 mil'],['invest','Compactos para investir'],['familia','Para a família'],['pre','Pré-lançamentos'],['resort','Lazer de resort'],['casas','Casas'],['lotes','Lotes e terrenos']];
+ return `<section class="band" data-s="busca"><div class="w" style="padding-top:36px;padding-bottom:90px">
+ <span class="kick">Catálogo</span><h1 class="h2">Todos os imóveis</h1><p class="lead">Lançamentos, obras e prontos. Filtre, favorite e compare até 3 lado a lado.</p>
+ <div class="cols" style="margin-top:22px">${COLS.map(([v,t])=>`<button class="chip ${S.col===v?'on':''}" data-col="${v}">${t}</button>`).join('')}</div>
+ <div class="fb"><div class="row">${[['','Todos'],['lanc','Lançamentos'],['obra','Em obras'],['pronto','Prontos']].map(([v,t])=>`<button class="chip ${S.cat===v?'on':''}" data-fc="${v}">${t}</button>`).join('')}<span style="flex:1"></span><button class="chip ${S.onlyFav?'on':''}" id="fOnly">${I('heart')}Favoritos</button></div>
+ <div class="sel"><input id="fq" type="search" placeholder="Empreendimento, bairro ou código" value="${esc(S.q)}" aria-label="Buscar">
+ <select id="fr" aria-label="Região"><option value="">Todas as regiões</option>${[...new Set(D.map(e=>e.regiao))].map(r=>`<option ${S.reg===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+ <select id="ft" aria-label="Tipo"><option value="">Todos os tipos</option>${[...new Set(D.map(e=>e.tipo))].map(r=>`<option ${S.tipo===r?'selected':''}>${esc(r)}</option>`).join('')}</select>
+ <select id="fd" aria-label="Dormitórios"><option value="">Dormitórios</option>${['1','2','3','4'].map(r=>`<option value="${r}" ${S.dor===r?'selected':''}>${r}${r==='4'?'+':''} dorm</option>`).join('')}</select>
+ <select id="fm" aria-label="Valor até"><option value="">Valor até</option>${[4e5,5e5,7e5,1e6,1.5e6,2e6,5e6].map(v=>`<option value="${v}" ${+S.max===v?'selected':''}>até ${brl(v)}</option>`).join('')}</select></div></div>
+ <div class="rbar"><span id="nres"></span><span style="display:flex;gap:10px;align-items:center"><select id="fo" aria-label="Ordenar"><option value="">Mais relevantes</option><option value="pa" ${S.ord==='pa'?'selected':''}>Menor preço</option><option value="pd" ${S.ord==='pd'?'selected':''}>Maior preço</option><option value="m2" ${S.ord==='m2'?'selected':''}>Maior metragem</option></select><button class="btn sec2 sm" id="fclr">Limpar</button></span></div>
+ <div class="grid" id="grid"></div><div class="pager" id="pager"></div>
+ <div id="recent"></div></div></section>`};
+function colF(c,e){return {trem:/esta[cç][aã]o|trem|cptm/i.test(e.local+' '+e.pitch),ate500:e.preco&&e.preco<=5e5,invest:e.tipo==='Studios'||(e.m2[0]&&e.m2[0]<=45),familia:e.dorms.length&&e.dorms.at(-1)>=3,pre:e.status==='Pré-lançamento',resort:e.lazer.length>=12,casas:e.tipo==='Casas',lotes:/Lotes|Terrenos/.test(e.tipo)}[c]}
+function filtered(){let r=D.filter(e=>(!S.cat||e.cat===S.cat)&&(!S.reg||e.regiao===S.reg)&&(!S.tipo||e.tipo===S.tipo)&&(!S.dor||(S.dor==='4'?e.dorms.some(d=>d>=4):e.dorms.includes(+S.dor)))&&(!S.max||(e.preco&&e.preco<=+S.max))&&(!S.col||colF(S.col,e))&&(!S.onlyFav||S.fav.includes(e.id))
+ &&(!S.q||(e.nome+' '+e.cidade+' '+e.cod+' '+e.tipo).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').includes(S.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''))));
+ const o={pa:(a,b)=>(a.preco||9e9)-(b.preco||9e9),pd:(a,b)=>(b.preco||0)-(a.preco||0),m2:(a,b)=>(b.m2[1]||0)-(a.m2[1]||0)}[S.ord];return o?r.sort(o):r}
+function drawGrid(){const r=filtered();$('#nres').textContent=`${r.length} ${r.length===1?'imóvel':'imóveis'}`;
+ $('#grid').innerHTML=r.length?r.slice(0,S.n).map(card).join(''):`<div class="box" style="grid-column:1/-1"><h3>Nada com esses filtros</h3><p class="lead">Temos unidades que não aparecem no site. Fale com um consultor ou limpe os filtros.</p></div>`;
+ $('#pager').innerHTML=r.length>S.n?`<button class="btn sec2" id="more">Mostrar mais (${r.length-S.n})</button>`:'';
+ const rec=S.seen.map(i=>byId[i]).filter(Boolean).slice(0,6);$('#recent').innerHTML=rec.length?`<h2 style="font-size:1.6rem;margin:56px 0 18px">Vistos recentemente</h2><div class="rail">${rec.map(card).join('')}</div>`:''}
+
+V.imovel=id=>{const e=byId[id];if(!e)return V.inicio();
+ S.seen=[id,...S.seen.filter(x=>x!==id)].slice(0,10);store.set('lp_seen',S.seen);track('view_item',{item_id:e.cod,item_name:e.nome,item_category:CATL[e.cat],regiao:e.regiao});
+ const sim=D.filter(x=>x.id!==id&&x.regiao===e.regiao&&x.cat===e.cat).slice(0,3);
+ const st=['lanc','obra','pronto'].indexOf(e.cat);const fotos=e.fotos||[];
+ const msg=`Olá! Vi o ${e.nome} (${e.cod}) no site da Lupiani e quero mais informações.`;
+ return `<section class="band" data-s="det"><div class="w">
+ <div class="crumb"><a href="#inicio">Início</a>/<a href="#busca" data-cat="${e.cat}">${CATL[e.cat]}</a>/<span>${esc(e.nome)}</span><span class="urlp">${I('layers')}lupianiimoveis.com.br/${esc(e.slug)}/</span></div>
+ <div class="gal"><div class="tr" id="gtr">${fotos.length?fotos.map(f=>`<div><img src="${img(f)}" alt="${esc(e.nome)}" loading="lazy"></div>`).join(''):`<div>${media(e)}</div>`}</div>${fotos.length>1?`<button class="nb p" data-g="-1" aria-label="Foto anterior">${I('left')}</button><button class="nb n" data-g="1" aria-label="Próxima foto">${I('right')}</button>`:''}</div>
+ <div class="dt"><div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="badge ${e.cat}">${CATL[e.cat]}</span>${!['Em obra','Pronto','Lançamento',CATL[e.cat]].includes(e.status)?`<span class="badge">${esc(e.status)}</span>`:''}<span class="badge">${esc(e.cod)}</span></div>
+  <h1 style="margin-top:14px">${esc(e.cat==='pronto'?(e.sub||e.tipo)+' · '+e.nome:e.nome)}</h1>
+  <p class="loc" style="display:flex;gap:6px;color:var(--mu);margin-top:10px">${I('pin')}${esc(e.local)}</p>
+  <div class="facts">${[['area',m2Txt(e)||'—','metragem'],['bed',dTxt(e)||'—','dormitórios'],['car',vagas(e)||(e.tipos[0]&&/vaga/.test(e.tipos[0][1])?e.tipos[0][1].match(/\d+ vagas?/)?.[0]:'')||'Consulte','vagas'],['cal',entrega(e)||(e.cat==='pronto'?'Imediata':'Consulte'),'entrega']].map(([i,b,s])=>`<div>${I(i)}<b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
+  <p style="font-size:1.08rem;max-width:62ch">${esc(e.pitch)}</p>
+  ${e.tipos.length?`<h2>Plantas e metragens</h2><table class="tbl">${e.tipos.map(t=>`<tr><td><b>${esc(t[0])}</b></td><td>${esc(t[1])}</td></tr>`).join('')}</table>`:''}
+  ${(e.plantas||[]).length?`<div class="pls" style="margin-top:18px">${e.plantas.map(p=>`<img src="${img(p,480)}" alt="Planta" loading="lazy">`).join('')}</div>`:''}
+  ${e.lazer.length?`<h2>Lazer e diferenciais</h2><ul class="lz">${e.lazer.map(l=>`<li>${I('check')}${esc(l)}</li>`).join('')}</ul>`:''}
+  <h2>Ficha técnica</h2><table class="tbl">${e.fatos.map(f=>`<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join('')}</table>
+  <h2>Localização</h2><div class="box" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">${I('map')}<span style="flex:1">${esc(e.cat==='pronto'?e.cidade+' (endereço exato informado no atendimento)':e.local)}</span><a class="btn sec2 sm" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.maps||e.cidade)}" target="_blank" rel="noopener">Abrir no mapa</a></div>
+  <h2>Vídeos</h2><p class="note">Espaço para vídeo do decorado ou tour do imóvel (YouTube), quando houver material oficial.</p>
+  ${e.aviso?`<p class="note" style="margin-top:20px">${esc(e.aviso)}</p>`:''}
+ </div>
+ <aside class="side"><div class="box"><span style="color:var(--mu);font-size:.85rem">${e.cat==='pronto'?'Valor de venda':'Valor de referência'}</span><div class="price">${priceTxt(e)}</div>
+  ${e.cat!=='pronto'?`<div class="stage">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="stagel"><span>Lançamento</span><span>Obras</span><span>Pronto</span></div>`:''}
+  <p class="note" style="margin-top:14px">${e.cat==='pronto'?'Condições e disponibilidade confirmadas no atendimento.':'Condições comerciais e fluxo de pagamento conforme a tabela vigente da incorporadora.'}</p>
+  <div style="display:grid;gap:8px;margin-top:16px"><button class="btn pri" data-leadfor="${e.id}">${I('user')}Quero atendimento</button><a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener" data-wa="${e.cod}">${I('wa')}WhatsApp</a><a class="btn sec2" href="#simulador" data-simfor="${e.id}">${I('spark')}Simular este imóvel</a></div></div>
+  <div class="box" style="display:flex;gap:14px;align-items:center"><img class="lupi" src="lupi/lupi-avatar.webp" alt="Lupi, guia imobiliário da Lupiani" width="64" height="64"><p style="font-size:.92rem;color:var(--mu)">Dúvida sobre a planta ou o fluxo? O Lupi te leva até o consultor certo.</p></div>
+  <button class="btn sec2" data-fav="${e.id}">${I('heart')}${S.fav.includes(e.id)?'Salvo nos favoritos':'Salvar nos favoritos'}</button>
+ </aside></div>
+ ${sim.length?`<h2 class="h2" style="font-size:2rem;margin-bottom:22px">Imóveis semelhantes</h2><div class="rail r3" style="padding-bottom:90px">${sim.map(card).join('')}</div>`:'<div style="height:60px"></div>'}
+ </div>
+ <div class="mbar"><a class="btn wa" href="${wa(msg)}" target="_blank" rel="noopener" data-wa="${e.cod}">${I('wa')}WhatsApp</a><button class="btn pri" data-leadfor="${e.id}">Atendimento</button></div></section>`};
+
+/* ---------- simulador unificado ---------- */
+const STEPS=[
+ {k:'obj',q:'Qual é o seu objetivo?',p:'As sugestões mudam conforme o objetivo.',o:['Morar','Investir','Os dois']},
+ {k:'reg',q:'Qual região você prefere?',p:'Pode escolher “tanto faz”.',o:['Barueri','Alphaville','Osasco','Santana de Parnaíba','Tanto faz']},
+ {k:'sit',q:'Pronto para morar ou na planta?',p:'Os fluxos de pagamento são bem diferentes. A gente explica no resultado.',o:['Pronto','Na planta','Tanto faz']},
+ {k:'perf',q:'Que tipo de imóvel e quantos dormitórios?',p:'Escolha um tipo e, se quiser, os dormitórios.',o:['Apartamento','Studio','Casa','Terreno'],o2:['1','2','3','4+']},
+ {k:'ent',q:'Quanto você tem para a entrada?',p:'Some o que já tem guardado. O FGTS entra separado.',n:[['ent','Entrada disponível'],['fgts','Saldo de FGTS (opcional)']]},
+ {k:'renda',q:'Renda familiar e parcela confortável',p:'A renda define o limite do banco. A parcela que você quer pagar define o seu conforto.',n:[['renda','Renda bruta familiar por mês'],['parc','Parcela mensal que cabe no bolso']]},
+ {k:'inter',q:'Consegue pagar reforços durante a obra?',p:'Lançamentos costumam ter parcelas intermediárias, anuais ou semestrais.',n:[['inter','Valor por ano em reforços (opcional)']]},
+ {k:'prazo',q:'Em quanto tempo quer comprar?',p:'Ajuda a separar quem precisa mudar já de quem está planejando.',o:['Agora','Em até 6 meses','Em até 1 ano','Sem pressa']}];
+V.simulador=()=>`<section class="band" data-s="sim"><div class="w sec"><div class="sim">
+ <div class="who"><img class="lupif" src="lupi/lupi-full.webp" alt="Lupi, guia imobiliário da Lupiani"><div><span class="kick">Simulador inteligente</span><h1 class="h2" style="font-size:clamp(1.8rem,3.4vw,2.6rem)">Lupi, seu guia imobiliário</h1><p style="margin-top:10px">Uma pergunta por vez. Pule o que não souber.</p></div></div>
+ <div><div class="prog"><i id="sprog"></i></div><div class="conv" id="conv" style="margin-top:22px"></div></div>
+</div></div></section>`;
+function simStep(){const i=S.sim._i||0,box=$('#conv');if(!box)return;$('#sprog').style.width=(i/STEPS.length*100)+'%';
+ if(i>=STEPS.length)return simResult();
+ const s=STEPS[i],v=S.sim;
+ box.innerHTML=`<div class="qcard"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><img class="lupi" style="width:44px;height:44px" src="lupi/lupi-avatar.webp" alt=""><span class="kick" style="margin:0">Lupi · pergunta ${i+1} de ${STEPS.length}</span></div><h3>${s.q}</h3><p>${s.p}</p>
+ ${s.o?`<div class="opts">${s.o.map(o=>`<button class="chip ${v[s.k]===o?'on':''}" data-so="${o}">${o}</button>`).join('')}</div>`:''}
+ ${s.o2?`<p style="margin:18px 0 10px;color:var(--mu)">Dormitórios</p><div class="opts">${s.o2.map(o=>`<button class="chip ${v.dor===o?'on':''}" data-so2="${o}">${o}</button>`).join('')}</div>`:''}
+ ${s.n?`<div class="qg">${s.n.map(([k,l])=>`<label class="f">${l}<input inputmode="numeric" data-sn="${k}" placeholder="R$ 0" value="${v[k]?brlx(v[k]):''}"></label>`).join('')}</div>`:''}
+ <div class="qnav"><span>${i?'<button class="btn sec2 sm" id="sback">Voltar</button>':''}</span><span style="display:flex;gap:8px;align-items:center"><button class="skip" id="sskip">Pular</button>${i>=3?'<button class="btn sec2 sm" id="snow">Ver opções agora</button>':''}<button class="btn pri sm" id="snext">Continuar</button></span></div></div>`;
+ if(i===0)track('simulation_start',{});}
+/* estimativas: SAC, 1ª parcela = P/n + P*i ; taxa e prazo de referência */
+const TAXA=.0095,N=420,LTV=.8,OBRA=30;
+function capacidade(v){const parcBanco=v.renda?v.renda*.3:0,parc=v.parc&&parcBanco?Math.min(v.parc,parcBanco):(v.parc||parcBanco);
+ const fin=parc?parc/(1/N+TAXA):0,rec=(v.ent||0)+(v.fgts||0);
+ const pronto=fin||rec?Math.min(rec+fin,rec?rec/(1-LTV):Infinity):0;
+ const obraPg=(v.parc?v.parc*OBRA*.6:0)+(v.inter?v.inter*OBRA/12:0);
+ const recP=rec+obraPg;const planta=fin||recP?Math.min(recP+fin,recP?recP/(1-LTV):Infinity):0;
+ return {parc,fin,rec,pronto,planta,obraPg}}
+function simResult(){const v=S.sim,c=capacidade(v),box=$('#conv');$('#sprog').style.width='100%';
+ const wantP=v.sit==='Pronto',wantL=v.sit==='Na planta',tipoMap={Apartamento:['Apartamentos'],Studio:['Studios','Apartamentos'],Casa:['Casas'],Terreno:['Lotes','Terrenos']};
+ let r=D.filter(e=>(v.reg&&v.reg!=='Tanto faz'?e.regiao===v.reg:true)&&(wantP?e.cat==='pronto':wantL?e.cat!=='pronto':true)&&(!v.perf||tipoMap[v.perf].includes(e.tipo)));
+ const out=r.map(e=>{const teto=e.cat==='pronto'?c.pronto:c.planta;const why=[];let sc=0;
+  if(teto&&e.preco){if(e.preco>teto*1.05)return null;why.push(`Cabe na estimativa: ${priceTxt(e)}, dentro do limite de ${brl(teto)}`);sc+=3-Math.abs(teto-e.preco)/teto}
+  else if(!e.preco){why.push('Valor sob consulta: o consultor confirma se cabe');sc-=3}
+  if(v.reg&&v.reg!=='Tanto faz')why.push(`Fica em ${e.regiao}, a região que você escolheu`);
+  if(v.dor){const d=v.dor==='4+'?4:+v.dor;if(e.dorms.length&&!/Lotes|Terrenos/.test(e.tipo)){if(e.dorms.some(x=>v.dor==='4+'?x>=4:x===d)){why.push(`Tem opção de ${v.dor} dormitório${d>1?'s':''}`);sc+=2}else return null}}
+  if(e.cat!=='pronto'){why.push('Na planta: entrada diluída durante a obra, saldo financiado nas chaves');if(v.obj==='Investir'){sc+=1}}
+  else{why.push('Pronto: financiamento e mudança sem esperar obra');if(v.prazo==='Agora'){why.push('Combina com seu prazo de comprar agora');sc+=2}}
+  if(v.obj==='Investir'&&e.m2[0]&&e.m2[0]<=50){why.push('Metragem compacta, perfil procurado para locação');sc+=1.5}
+  if(v.obj==='Morar'&&e.dorms.some(x=>x>=2))sc+=.5;
+  return {e,why:why.slice(0,4),sc}}).filter(Boolean).sort((a,b)=>b.sc-a.sc).slice(0,6);
+ track('simulation_complete',{objetivo:v.obj||'',regiao:v.reg||'',situacao:v.sit||'',resultados:out.length});
+ const resumo=[v.obj,v.reg,v.sit,v.perf,v.dor&&v.dor+' dorms',v.prazo].filter(Boolean).join(' · ');
+ box.innerHTML=`<div class="res"><div><span class="kick">Resultado</span><h3 style="font:var(--fw) clamp(1.6rem,3vw,2.2rem)/1.1 var(--fd)">${out.length?`${out.length} imóveis compatíveis com o seu perfil`:'Nenhum imóvel exato na vitrine'}</h3><p style="color:var(--mu);margin-top:8px">${esc(resumo)}</p></div>
+ ${c.fin||c.rec?`<div class="kpis"><div><b>${c.planta?brl(c.planta):'—'}</b><span>na planta: entrada + pagamentos na obra + financiamento</span></div><div><b>${c.pronto?brl(c.pronto):'—'}</b><span>pronto: entrada + FGTS + financiamento</span></div><div><b>${c.parc?brlx(c.parc):'—'}</b><span>parcela considerada (até 30% da renda e dentro do que você quer pagar)</span></div></div>`:`<p class="note">Sem entrada e renda, mostramos os imóveis pelo perfil. Informe valores para ver o que cabe no bolso.</p>`}
+ <div style="display:grid;gap:12px">${out.map(({e,why})=>`<a class="match" href="#imovel-${e.id}"><div class="mm">${media(e,480)}</div><div class="mb"><span class="badge ${e.cat}">${CATL[e.cat]}</span><h4 style="margin-top:8px">${esc(e.cat==='pronto'?(e.sub||e.tipo)+' · '+e.cidade:e.nome)}</h4><ul>${why.map(w=>`<li>${I('check')}${esc(w)}</li>`).join('')}</ul></div></a>`).join('')}</div>
+ <p class="note">Estimativa com taxa de referência de ${(TAXA*100).toFixed(2).replace('.',',')}% ao mês (juros e seguros), ${N} meses, SAC, até ${LTV*100}% financiado e obra de ${OBRA} meses. Não é aprovação de crédito nem proposta comercial. Durante a obra o saldo é corrigido pelo INCC.</p>
+ <div class="box"><h3 style="font-size:1.4rem;margin-bottom:6px">Quer uma análise personalizada?</h3><p style="color:var(--mu);margin-bottom:16px">Um consultor confere tabela vigente, fluxo e crédito com você. Sem compromisso.</p>${leadForm({origem:'simulador',interesse:resumo})}
+ <a class="btn wa" style="margin-top:12px;width:100%" href="${wa('Olá! Fiz a simulação no site da Lupiani: '+resumo+'. Gostei de: '+out.map(o=>o.e.nome).join(', '))}" target="_blank" rel="noopener" data-wa="simulador">${I('wa')}Enviar o resultado pelo WhatsApp</a></div>
+ <button class="btn sec2" id="sredo">Refazer simulação</button></div>`}
+
+V['design-system']=()=>{const P={a:['A · Premium Imobiliário','Cormorant Garamond + Manrope','Escuro dominante, serifa clássica, cantos retos','Mais exclusivo e institucional; leitura de cards mais densa'],b:['B · Clean Contemporâneo','Instrument Serif + Inter Tight','Branco e off-white, cantos arredondados, muito respiro','Mais leve e acessível; menos impacto de luxo'],c:['C · Tecnologia Premium','Sora + Inter','Alterna escuro e claro, vidro fosco, brilho dourado discreto','Equilibra sofisticação e tecnologia; exige fotos de alta resolução']};
+ const cur=P[S.p];const tok=['d-bg','d-sf','d-ink','d-ac','l-bg','l-sf','l-ink','l-ac'];
+ return `<section class="band ds" data-s="ds"><div class="w" style="padding-top:40px;padding-bottom:100px">
+ <span class="kick">Design System Lupiani Imóveis</span><h1 class="h2">${cur[0]}</h1><p class="lead">Tokens, componentes e regras de uso. Troque a proposta na barra superior e esta página se atualiza.</p>
+ <h2>Comparação das propostas</h2><div class="scroll"><table class="cmp3"><tr><th></th><th>Tipografia</th><th>Atmosfera</th><th>Trade-off</th></tr>${Object.values(P).map(p=>`<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td></tr>`).join('')}</table></div>
+ <h2>Paleta</h2><div class="sw">${tok.map(t=>`<div><i style="background:var(--${t})"></i><span><b>${t.startsWith('d')?'Escuro':'Claro'} · ${{bg:'fundo',sf:'superfície',ink:'texto',ac:'dourado'}[t.slice(2)]}</b><br><code id="tk-${t}"></code></span></div>`).join('')}</div>
+ <h2>Tipografia</h2><div class="ts"><div><small>Display 64</small><span style="font:var(--fw) 4rem/1 var(--fd)">Patrimônio</span></div><div><small>Título 40</small><span style="font:var(--fw) 2.5rem/1.1 var(--fd)">Lançamentos em destaque</span></div><div><small>Subtítulo 24</small><span style="font:var(--fw) 1.5rem/1.2 var(--fd)">Joy Barueri</span></div><div><small>Corpo 16</small><span>Apartamentos de 2 e 3 dormitórios com lazer completo.</span></div><div><small>Legenda 13</small><span style="font-size:.82rem;color:var(--mu)">Valor de referência, sujeito a alteração.</span></div></div>
+ <h2>Componentes</h2><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="btn pri">Botão principal</button><button class="btn sec2">Secundário</button><a class="btn wa">${I('wa')}WhatsApp</a><button class="chip on">Filtro ativo</button><button class="chip">Filtro</button><span class="badge lanc">Lançamento</span><span class="badge obra">Em obras</span><span class="badge pronto" style="border:1px solid var(--ln)">Pronto</span></div>
+ <div class="grid" style="margin-top:22px;max-width:640px">${card(byId.joy)}${card(D.find(e=>e.cat==='pronto'))}</div>
+ <h2>Biblioteca de ícones</h2><p class="lead" style="margin:-6px 0 16px">Traço único de 1,6 px, cantos arredondados. Substituem todos os emojis do site atual.</p><div class="icg">${['search','pin','bed','area','car','heart','compare','building','key','home','trend','shield','doc','cal','chat','wa','user','check','sliders','layers','map','spark','book','clock','wallet','image'].map(n=>`<div>${I(n)}${n}</div>`).join('')}</div>
+ <h2>Logotipo oficial (kit Di Barbosa)</h2><div class="logos"><div style="background:#0b0b0c"><img src="logo/logo-dourado.webp" alt="Logo dourado"></div><div style="background:#fff;border:1px solid var(--ln)"><img src="logo/logo-preto.webp" alt="Logo preto"></div><div style="background:url(${img('royal-D1_fachada_noturna')}) center/cover"><img src="logo/logo-branco.webp" alt="Logo branco"></div></div>
+ <ul style="color:var(--mu);margin-top:16px"><li>Fundo escuro: versão dourada. Fundo claro: versão preta. Sobre foto: versão branca com área escura.</li><li>Arquivo usado sem redesenho, distorção ou recorte. Altura mínima de 44 px no cabeçalho.</li><li>Área de respiro mínima igual à altura do “L”.</li><li>Recomendação: pedir à Di Barbosa uma versão horizontal oficial para o cabeçalho.</li></ul>
+ <h2>Lupi, personagem oficial</h2><div style="display:flex;gap:24px;align-items:center;flex-wrap:wrap"><img class="lupif" style="max-width:180px" src="lupi/lupi-full.webp" alt="Lupi corpo inteiro"><img class="lupi" src="lupi/lupi-avatar.webp" alt="Lupi, guia imobiliário da Lupiani" width="64" height="64"><ul style="color:var(--mu);max-width:60ch"><li>Avatar redondo de 64 px (conversa, página do imóvel) e destaque de 132 px (simulador).</li><li>Aparece só onde ajuda: simulador, dúvidas na página do imóvel e conteúdo educativo.</li><li>Nunca sobre fotos de imóveis nem disputando com o botão principal.</li><li>Arte oficial enviada por Lupiani, usada sem alterações: avatar é só um enquadramento do rosto.</li></ul></div>
+ <h2>Espaçamento e cantos</h2><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end">${[4,8,12,16,24,32,48,64,96].map(n=>`<div style="text-align:center;font-size:.78rem;color:var(--mu)"><div style="width:${n}px;height:${n}px;background:var(--ac);border-radius:2px;margin:0 auto 6px"></div>${n}</div>`).join('')}</div>
+</div></section>`};
+
+/* ---------- roteamento ---------- */
+function route(){let h=(location.hash||'#inicio').slice(1);let name=h,arg;
+ if(h.startsWith('imovel-')){name='imovel';arg=h.slice(7)}
+ const scrollTo=['regioes','conteudo','atendimento'].includes(h)?h:null;if(scrollTo||!V[name])name='inicio';
+ $('#view').innerHTML=V[name](arg);applyP();
+ $$('.hd nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+ if(name==='busca')drawGrid();if(name==='simulador')simStep();
+ if(scrollTo){const t=document.getElementById(scrollTo);t&&t.scrollIntoView()}else window.scrollTo(0,0);
+ $('#drawer').classList.remove('on');updFav();updCmp();
+ if(!EMBED&&S.dev==='mob')syncFrame()}
+
+/* ---------- favoritos / comparar ---------- */
+function updFav(){$('#favN').textContent=S.fav.length||''}
+function toggleFav(id){const on=!S.fav.includes(id);S.fav=on?[...S.fav,id]:S.fav.filter(x=>x!==id);store.set('lp_fav',S.fav);track(on?'add_to_wishlist':'remove_from_wishlist',{item_id:byId[id].cod});
+ $$(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(b.classList.contains('btn'))b.innerHTML=I('heart')+(on?'Salvo nos favoritos':'Salvar nos favoritos')});updFav()}
+function updCmp(){$('#cbar').classList.toggle('on',S.cmp.length>0);$('#cbarT').textContent=`${S.cmp.length} de 3 para comparar`}
+function openCmp(){const L=S.cmp.map(i=>byId[i]);track('compare_open',{itens:L.map(e=>e.cod).join(',')});
+ const row=(t,f)=>`<tr><th>${t}</th>${L.map(e=>`<td>${f(e)}</td>`).join('')}</tr>`;
+ openModal(`<button class="btn sec2 sm x" data-close>Fechar</button><h2 style="font-size:1.8rem;margin-bottom:18px">Comparar imóveis</h2><div class="scroll"><table class="ctab"><tr><th></th>${L.map(e=>`<td><div style="aspect-ratio:4/3;border-radius:10px;overflow:hidden;margin-bottom:8px">${media(e)}</div><b>${esc(e.nome)}</b></td>`).join('')}</tr>
+ ${row('Situação',e=>CATL[e.cat])}${row('Valor',e=>priceTxt(e))}${row('Região',e=>esc(e.cidade))}${row('Metragem',e=>m2Txt(e))}${row('Dorms',e=>dTxt(e))}${row('Entrega',e=>esc(entrega(e)||(e.cat==='pronto'?'Imediata':'—')))}${row('Lazer',e=>e.lazer.length?e.lazer.length+' itens':'—')}</table></div>`)}
+function openModal(h){$('#sheet').innerHTML=h;$('#modal').classList.add('on')}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',ev=>{const t=ev.target.closest('button,a,input');if(!t)return;const d=t.dataset;
+ if(d.fav){ev.preventDefault();toggleFav(d.fav);return}
+ if(d.cmp!==undefined&&t.type==='checkbox'){const id=d.cmp;if(t.checked){if(S.cmp.length>=3){t.checked=false;return}S.cmp.push(id)}else S.cmp=S.cmp.filter(x=>x!==id);updCmp();return}
+ if(d.cat!==undefined&&t.tagName==='A'){S.cat=d.cat;S.col='';S.reg='';S.n=24}
+ if(d.reg&&t.tagName==='A'){S.reg=d.reg;S.cat='';S.col=''}
+ if(d.j){const m={primeiro:{max:'500000',col:''},aluguel:{cat:'pronto'},investir:{col:'invest'},patrimonio:{cat:'lanc'},alto:{reg:'Alphaville',ord:'pd'},morar:{col:'familia'},sei:{}};Object.assign(S,{cat:'',col:'',reg:'',max:'',ord:'',q:''},m[d.j]||{});track('journey_select',{perfil:d.j});if(d.j==='sei'){location.hash='busca';setTimeout(()=>$('#fq')&&$('#fq').focus(),50);return}if(t.tagName!=='A')location.hash='busca'}
+ if(d.qc!==undefined){S.cat=d.qc;$$('[data-qc]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(d.fc!==undefined){S.cat=d.fc;S.n=24;$$('[data-fc]').forEach(b=>b.classList.toggle('on',b===t));drawGrid();return}
+ if(d.col!==undefined){S.col=d.col;S.n=24;$$('[data-col]').forEach(b=>b.classList.toggle('on',b===t));drawGrid();return}
+ if(t.id==='fOnly'){S.onlyFav=!S.onlyFav;t.classList.toggle('on',S.onlyFav);drawGrid();return}
+ if(t.id==='fclr'){Object.assign(S,{cat:'',q:'',reg:'',tipo:'',dor:'',max:'',ord:'',col:'',onlyFav:false,n:24});route();return}
+ if(t.id==='more'){S.n+=24;drawGrid();return}
+ if(d.g){const tr=$('#gtr');tr.scrollBy({left:tr.clientWidth*.66*(+d.g),behavior:'smooth'});return}
+ if(d.wa){track('whatsapp_click',{origem:d.wa});return}
+ if(d.leadfor){const e=byId[d.leadfor];openModal(`<button class="btn sec2 sm x" data-close>Fechar</button><h2 style="font-size:1.7rem;margin-bottom:6px">Atendimento sobre ${esc(e.nome)}</h2><p style="color:var(--mu);margin-bottom:18px">Um consultor confirma valores, unidades e condições.</p>${leadForm({origem:e.cod,interesse:e.nome+' ('+e.cod+')'})}`);return}
+ if(d.simgo){S.sim={obj:d.simgo,_i:1};location.hash='simulador';return}
+ if(d.simfor){const e=byId[d.simfor];S.sim={reg:e.regiao,sit:e.cat==='pronto'?'Pronto':'Na planta',_i:0};return}
+ if(d.so!==undefined){const s=STEPS[S.sim._i||0];S.sim[s.k]=d.so;if(!s.o2){S.sim._i=(S.sim._i||0)+1;simStep()}else $$('[data-so]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(d.so2!==undefined){S.sim.dor=d.so2;$$('[data-so2]').forEach(b=>b.classList.toggle('on',b===t));return}
+ if(t.id==='snext'||t.id==='sskip'){S.sim._i=(S.sim._i||0)+1;simStep();return}
+ if(t.id==='sback'){S.sim._i=Math.max(0,(S.sim._i||0)-1);simStep();return}
+ if(t.id==='snow'){S.sim._i=STEPS.length;simStep();return}
+ if(t.id==='sredo'){S.sim={_i:0};simStep();return}
+ if(d.close!==undefined){$('#modal').classList.remove('on');return}
+ if(t.id==='cbarGo'){openCmp();return}
+ if(t.id==='favBtn'){S.onlyFav=true;location.hash='busca';route();return}
+ if(t.id==='menuBtn'){$('#drawer').classList.add('on');return}
+ if(t.id==='drawerX'){$('#drawer').classList.remove('on');return}
+});
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.dataset.sn){const n=+t.value.replace(/\D/g,'');S.sim[t.dataset.sn]=n||0;t.value=n?brlx(n):''}
+ const map={fq:'q',fr:'reg',ft:'tipo',fd:'dor',fm:'max',fo:'ord'};if(map[t.id]){S[map[t.id]]=t.value;S.n=24;drawGrid()}});
+document.addEventListener('change',ev=>{const t=ev.target;const map={fr:'reg',ft:'tipo',fd:'dor',fm:'max',fo:'ord'};if(map[t.id]){S[map[t.id]]=t.value;drawGrid()}});
+document.addEventListener('submit',ev=>{const f=ev.target;ev.preventDefault();
+ if(f.id==='qsf'){S.q=$('#qsq').value;S.reg=$('#qsr').value;S.tipo=$('#qst').value;S.max=$('#qsv').value;S.col='';track('search',{search_term:S.q,regiao:S.reg});location.hash='busca';return}
+ if(f.dataset.lead!==undefined){const fd=new FormData(f),err=f.querySelector('.err');const tel=(fd.get('tel')||'').replace(/\D/g,'');
+  const bad=!fd.get('nome')?'Informe seu nome.':tel.length<10?'Informe um WhatsApp com DDD.':!fd.get('ok')?'Marque a autorização para podermos te atender.':'';
+  if(bad){err.textContent=bad;err.hidden=false;return}
+  track('generate_lead',{origem:f.dataset.lead,canal:fd.get('canal')});
+  f.innerHTML=`<div class="ok"><b>Pedido recebido.</b> Um consultor da Lupiani vai te chamar pelo ${esc(fd.get('canal'))} no período da ${esc(fd.get('hora').toLowerCase())}.<br><small style="color:var(--mu)">Protótipo: nenhum dado foi enviado. Na versão final este envio cria o lead no CRM.</small></div>`}});
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on');const tr=$('#gtr');if(tr&&(e.key==='ArrowRight'||e.key==='ArrowLeft')&&!/INPUT|SELECT/.test(document.activeElement.tagName))tr.scrollBy({left:tr.clientWidth*.66*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})});
+
+/* ---------- barra do protótipo ---------- */
+S.dev='desk';
+function syncFrame(){const f=$('#mobf');const want='index.html'+(location.hash||'#inicio');if(!f.dataset.loaded){f.src=want;f.dataset.loaded=1;f.onload=()=>{f.contentWindow.postMessage({lupiP:S.p,lupiH:S.h},'*')}}else f.contentWindow.postMessage({lupiP:S.p,lupiH:S.h},'*')}
+$('#sP').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.p=b.dataset.v;store.set('lp_p',S.p);route()});
+$('#sH').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.h=+b.dataset.v;store.set('lp_h',S.h);$$('#sH button').forEach(x=>x.classList.toggle('on',x===b));route()});
+$('#sD').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dev=b.dataset.v;$$('#sD button').forEach(x=>x.classList.toggle('on',x===b));
+ $('#mobwrap').classList.toggle('on',S.dev==='mob');$('#app').style.display=S.dev==='mob'?'none':'';if(S.dev==='mob')syncFrame()});
+$('#evb').addEventListener('click',e=>{$('#evlog').classList.toggle('on');e.target.classList.toggle('on')});
+$$('#sH button').forEach(x=>x.classList.toggle('on',+x.dataset.v===S.h));
+
+/* ---------- início ---------- */
+$('#view').innerHTML='<p style="padding:60px 20px;text-align:center;color:#999">Carregando catálogo…</p>';
+fetch('catalogo.json').then(r=>r.json()).then(j=>{D=j;D.forEach(e=>byId[e.id]=e);route()}).catch(()=>{$('#view').innerHTML='<p style="padding:60px 20px;text-align:center;color:#c00">Não foi possível carregar o catálogo.</p>'});
+}
+</script>
+</body>
+</html>
